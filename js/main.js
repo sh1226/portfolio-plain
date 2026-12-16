@@ -960,3 +960,9 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
     if(w.__pg&&w.__pg.toSection)w.__pg.toSection(el);else el.scrollIntoView({behavior:'smooth'});
   },true);
 })(document,window);
+/* v9 result video segments */
+(function(){var f=document.querySelector('.mres');if(!f)return;var v=f.querySelector('video'),bs=f.querySelectorAll('.seg button'),end=null;
+[].forEach.call(bs,function(b){b.addEventListener('click',function(){[].forEach.call(bs,function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});end=+b.dataset.end;v.currentTime=+b.dataset.start;v.muted=false;v.play()})});
+v.addEventListener('timeupdate',function(){if(end&&v.currentTime>=end){v.pause();end=null}});
+v.addEventListener('seeking',function(){if(end&&(v.currentTime<+([].filter.call(bs,function(x){return x.getAttribute('aria-pressed')==='true'})[0]||{dataset:{start:0}}).dataset.start||v.currentTime>end))end=null});
+})();

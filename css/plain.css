@@ -342,3 +342,16 @@ html.plain .chgrid.two.fig .fg{opacity:1}
 .rs li i::after{content:"";position:absolute;left:0;top:0;bottom:0;width:var(--w);background:var(--pink,#f0679a);border-radius:3px}
 .rs li b{font-weight:400;color:var(--pmute)}
 @media (max-width:820px){.rs li{grid-template-columns:1fr;gap:4px}}
+/* v9 — 여기어때 merge / result */
+.mo-pl .ov{margin-bottom:clamp(18px,2.4vh,32px)}
+.mo-pl .stmt{margin-bottom:0}
+.mres{margin:0 auto;width:100%;max-width:min(100%,calc((100vh - 250px)*16/9))}
+.mres video{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:6px}
+.mres figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:14px}
+.mres .vt b{font-weight:600;margin-right:12px}
+.mres .vt em{font-style:normal;font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.mres .seg{margin:0}
+.mo-g.c-cu{grid-template-columns:1fr!important}
+.mo-g.c-cu .ms,.mo-g.c-cu .ui{grid-column:1!important}
+.mo-g.c-cu figure img{max-height:calc((100vh - 300px)/2 - 30px)!important}
+.mo-g .mpt img{object-fit:contain}
