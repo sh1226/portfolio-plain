@@ -100,12 +100,6 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
   if(b)b.addEventListener('click',tog);
 })();
 
-// POPOGELA: tap characters to wobble
-[].forEach.call(document.querySelectorAll('.cpb'),function(b){
-  b.addEventListener('click',function(){b.classList.remove('go');void b.offsetWidth;b.classList.add('go')});
-  b.addEventListener('animationend',function(){b.classList.remove('go')});
-});
-
 // Motion: YouTube on click, with segment chips
 (function(){
   function embed(id,s,e){var q='autoplay=1&rel=0&modestbranding=1'+(s?'&start='+s:'')+(e?'&end='+e:'');return 'https://www.youtube-nocookie.com/embed/'+id+'?'+q}
@@ -725,48 +719,6 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
     if(k>='1'&&k<='6'){e.preventDefault();e.stopImmediatePropagation();go(+k-1);return}
     if(isOpen&&/^(Arrow|Page|Home|End| )/.test(k)){e.preventDefault();e.stopImmediatePropagation()}
   },true);
-})(document,window);
-
-/* video: expand to full screen */
-(function(d,w){
-  var vs=[].slice.call(d.querySelectorAll('.pzv video,.riv video'));if(!vs.length)return;
-  var ICON='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v4M6 14H2v-4M14 2l-5 5M2 14l5-5"/></svg>';
-  vs.forEach(function(m){
-    var f=m.parentNode,b=d.createElement('button');b.type='button';b.className='vz';b.setAttribute('aria-label','영상 크게 보기');
-    b.innerHTML=ICON+'<span>크게 보기</span>';
-    b.addEventListener('click',function(e){
-      e.preventDefault();e.stopPropagation();
-      delete m.dataset.hold;open(f,m);
-    });
-    f.appendChild(b);
-  });
-  /* in-page viewer: never touches the browser's fullscreen, so Esc only closes the viewer */
-  var cur=null,ph=null,xb=null,wasCtl=false;
-  function open(f,m){
-    if(cur)return;
-    ph=d.createComment('vz');f.parentNode.insertBefore(ph,f);
-    cur=f;wasCtl=m.controls;m.controls=true;
-    f.classList.add('vz-on');d.body.appendChild(f);d.documentElement.classList.add('vz-open');
-    xb=d.createElement('button');xb.type='button';xb.className='vz-x';xb.textContent='닫기 · Esc';
-    xb.addEventListener('click',function(e){e.stopPropagation();close()});f.appendChild(xb);
-    try{if(d.fullscreenElement&&w.navigator.keyboard&&w.navigator.keyboard.lock)w.navigator.keyboard.lock(['Escape'])}catch(_){}
-    var pl=m.play();if(pl&&pl.catch)pl.catch(function(){});
-  }
-  function close(){
-    if(!cur)return;var f=cur,m=f.querySelector('video');
-    f.classList.remove('vz-on');d.documentElement.classList.remove('vz-open');
-    if(xb&&xb.parentNode)xb.parentNode.removeChild(xb);xb=null;
-    if(ph&&ph.parentNode){ph.parentNode.insertBefore(f,ph);ph.parentNode.removeChild(ph)}ph=null;
-    if(m){m.controls=wasCtl;var pl=m.play();if(pl&&pl.catch)pl.catch(function(){})}
-    try{if(w.navigator.keyboard&&w.navigator.keyboard.unlock)w.navigator.keyboard.unlock()}catch(_){}
-    cur=null;
-  }
-  w.addEventListener('keydown',function(e){
-    if(!cur)return;
-    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return}
-    if(/^(Arrow|Page|Home|End)/.test(e.key)||e.key==='f'||e.key==='F'||(e.key>='0'&&e.key<='9')){e.stopImmediatePropagation()}
-  },true);
-  d.addEventListener('click',function(e){if(cur&&e.target===cur)close()});
 })(document,window);
 
 /* Pawzzly motion video plays only while it is on screen */
