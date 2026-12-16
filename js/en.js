@@ -323,5 +323,14 @@ window.__EN={
 "‘2050년 올해, 한반도 신원미등록아동 인구 5만명 돌파’ 속보 화면": "Breaking-news screen: 'Unregistered child population on the Korean Peninsula passes 50,000 in 2050'",
 "KBN 뉴스속보 · Earth Loop": "KBN Breaking News · Earth Loop",
 "지구와 인물이 천천히 도는 속보 배경 영상, 자막에는 ‘누적 피해자 25명 모두 신원 미등록 아동 부모’가 흐릅니다.": "A news-background loop of a slowly turning globe and figure, with a caption reading that all 25 victims were parents of unregistered children.",
+"클릭하면 뒷면을 볼 수 있습니다": "Click to see the back",
+"6 Types × Front / Back · 유형별 전용 서체 · 메인 컬러 10종": "6 Types × Front / Back · Type-specific typefaces · 10 main colors",
+"서울지방경찰청 소속 형사 두 명의 공무원증. 앞면과 뒷면, 인물별로 넘겨볼 수 있습니다": "Civil service ID cards of two detectives. Click to flip through front and back for each character",
+"졸업작품 · 아트 포스터, 인터랙티브 웹": "Graduation project · Art poster, interactive web",
+"브랜딩 · 포스터, 굿즈, 웹 모션": "Branding · Posters, goods, web motion",
+"브랜딩 · 로고, 앱 UI": "Branding · Logo, app UI",
+"브랜딩 · 로고, 패키지, 메뉴": "Branding · Logo, packaging, menu",
+"영화 협업 · 소품, 화면, 방송 그래픽": "Film collaboration · Props, screens, broadcast graphics",
+"모션그래픽 · 가상 광고": "Motion graphics · Fictional ad",
 "전서현 — Portfolio": "Jeon Seohyun — Portfolio"
 };

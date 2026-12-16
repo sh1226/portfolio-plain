@@ -36,7 +36,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
   }
   window.addEventListener('scroll',prog,{passive:true});prog();
   // cover title: letters pop in
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches&&!d.documentElement.classList.contains('plain')){
     [].forEach.call(d.querySelectorAll('.cover h1'),function(h1){
       var t=h1.textContent;h1.setAttribute('aria-label',t);h1.textContent='';
       t.split('').forEach(function(c,i){var s=d.createElement('span');s.className='ch';s.setAttribute('aria-hidden','true');s.style.setProperty('--i',i);s.textContent=c===' '?'\u00a0':c;h1.appendChild(s)});
@@ -599,7 +599,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
   };
   ['wheel','touchstart'].forEach(function(ev){w.addEventListener(ev,cancel,{passive:true})});
   var hint=d.createElement('div');hint.className='kh';hint.setAttribute('aria-hidden','true');
-  hint.innerHTML='<kbd>←</kbd><kbd>→</kbd> <kbd>↑</kbd><kbd>↓</kbd> 키로 넘기기<s></s><kbd>F</kbd> 전체화면<s></s><kbd>M</kbd> 목차';
+  hint.innerHTML='<kbd>←</kbd><kbd>→</kbd> <kbd>↑</kbd><kbd>↓</kbd> 키로 넘기기<s></s><kbd>F</kbd> 전체화면<s></s><kbd>1</kbd>–<kbd>7</kbd> 프로젝트 이동';
   var fine=w.matchMedia&&w.matchMedia('(hover:hover) and (pointer:fine)').matches;
   if(fine){d.body.appendChild(hint);setTimeout(function(){hint.classList.add('on')},1200);setTimeout(hide,9000)}
   function hide(){hint.classList.remove('on')}
@@ -939,4 +939,36 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
   d.addEventListener('mousedown',function(){c.classList.add('dn')});
   d.addEventListener('mouseup',function(){c.classList.remove('dn')});
   d.documentElement.addEventListener('mouseleave',function(){c.classList.remove('on')});
+})(document,window);
+
+/* plain: ID-card flipper, intro tabs, number keys */
+(function(d,w){
+  if(!d.documentElement.classList.contains('plain'))return;
+  var b=d.querySelector('.idc');
+  if(b){
+    var im=[].slice.call(b.querySelectorAll('img')),N=['박진이 · 앞면','박진이 · 뒷면','김상민 · 앞면','김상민 · 뒷면'],c=0,n=d.querySelector('.idc-n'),t=d.querySelector('.idc-t');
+    b.addEventListener('click',function(){
+      im[c].classList.remove('on');c=(c+1)%im.length;im[c].classList.add('on');
+      if(n)n.textContent=(c+1)+' / '+im.length;if(t)t.textContent=N[c];
+    });
+  }
+  var rows=[].slice.call(d.querySelectorAll('.idx.px li'));
+  if(rows.length){
+    rows[0].classList.add('on');
+    rows.forEach(function(li){
+      function on(){rows.forEach(function(r){r.classList.toggle('on',r===li)})}
+      li.addEventListener('mouseenter',on);li.addEventListener('focusin',on);
+    });
+  }
+  var IDS=['wyds-top','pawzzly-top','rira-top','popogela-top','babydoe-top','motion-top','about'];
+  d.addEventListener('keydown',function(e){
+    if(e.altKey||e.ctrlKey||e.metaKey)return;
+    var t=e.target;if(t&&t.closest&&t.closest('input,textarea,select,[contenteditable="true"]'))return;
+    var lb=d.getElementById('lb');if(lb&&lb.classList.contains('on'))return;
+    var k=e.key,el=null;
+    if(k>='1'&&k<='7')el=d.getElementById(IDS[+k-1]);else if(k==='0')el=d.getElementById('top');
+    if(!el)return;
+    e.preventDefault();e.stopImmediatePropagation();
+    if(w.__pg&&w.__pg.toSection)w.__pg.toSection(el);else el.scrollIntoView({behavior:'smooth'});
+  },true);
 })(document,window);
