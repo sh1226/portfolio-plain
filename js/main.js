@@ -194,7 +194,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
     var idx=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<=y)idx=i});
     as.forEach(function(l,i){l.classList.toggle('on',i===idx)});
     var bg=getComputedStyle(secs[idx]).backgroundColor,dark=lum(bg)<.5;
-    nav.style.setProperty('--snc',dark?'#fff':'#1a1a1a');nav.style.setProperty('--snf',dark?'#1a1a1a':'#fff');
+    nav.style.setProperty('--snc',dark?'#fff':'#1a1a1a');nav.style.setProperty('--acc',getComputedStyle(art).getPropertyValue('--acc')||'');nav.style.setProperty('--snf',dark?'#1a1a1a':'#fff');
     nav.classList.add('on');
   }
   window.addEventListener('scroll',upd,{passive:true});window.addEventListener('resize',upd);upd();
