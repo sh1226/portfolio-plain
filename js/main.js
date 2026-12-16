@@ -736,16 +736,37 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
     b.innerHTML=ICON+'<span>크게 보기</span>';
     b.addEventListener('click',function(e){
       e.preventDefault();e.stopPropagation();
-      delete m.dataset.hold;
-      var rq=m.requestFullscreen||m.webkitRequestFullscreen;
-      if(rq){m.controls=true;var p=rq.call(m);if(p&&p.catch)p.catch(function(){m.controls=false})}
-      else if(m.webkitEnterFullscreen){m.webkitEnterFullscreen()}
-      var pl=m.play();if(pl&&pl.catch)pl.catch(function(){});
+      delete m.dataset.hold;open(f,m);
     });
     f.appendChild(b);
   });
-  function ex(){if(!d.fullscreenElement&&!d.webkitFullscreenElement)vs.forEach(function(m){m.controls=false})}
-  d.addEventListener('fullscreenchange',ex);d.addEventListener('webkitfullscreenchange',ex);
+  /* in-page viewer: never touches the browser's fullscreen, so Esc only closes the viewer */
+  var cur=null,ph=null,xb=null,wasCtl=false;
+  function open(f,m){
+    if(cur)return;
+    ph=d.createComment('vz');f.parentNode.insertBefore(ph,f);
+    cur=f;wasCtl=m.controls;m.controls=true;
+    f.classList.add('vz-on');d.body.appendChild(f);d.documentElement.classList.add('vz-open');
+    xb=d.createElement('button');xb.type='button';xb.className='vz-x';xb.textContent='닫기 · Esc';
+    xb.addEventListener('click',function(e){e.stopPropagation();close()});f.appendChild(xb);
+    try{if(d.fullscreenElement&&w.navigator.keyboard&&w.navigator.keyboard.lock)w.navigator.keyboard.lock(['Escape'])}catch(_){}
+    var pl=m.play();if(pl&&pl.catch)pl.catch(function(){});
+  }
+  function close(){
+    if(!cur)return;var f=cur,m=f.querySelector('video');
+    f.classList.remove('vz-on');d.documentElement.classList.remove('vz-open');
+    if(xb&&xb.parentNode)xb.parentNode.removeChild(xb);xb=null;
+    if(ph&&ph.parentNode){ph.parentNode.insertBefore(f,ph);ph.parentNode.removeChild(ph)}ph=null;
+    if(m){m.controls=wasCtl;var pl=m.play();if(pl&&pl.catch)pl.catch(function(){})}
+    try{if(w.navigator.keyboard&&w.navigator.keyboard.unlock)w.navigator.keyboard.unlock()}catch(_){}
+    cur=null;
+  }
+  w.addEventListener('keydown',function(e){
+    if(!cur)return;
+    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();close();return}
+    if(/^(Arrow|Page|Home|End)/.test(e.key)||e.key==='f'||e.key==='F'||(e.key>='0'&&e.key<='9')){e.stopImmediatePropagation()}
+  },true);
+  d.addEventListener('click',function(e){if(cur&&e.target===cur)close()});
 })(document,window);
 
 /* Pawzzly motion video plays only while it is on screen */
