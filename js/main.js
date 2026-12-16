@@ -411,9 +411,6 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
         plan.push({y:x.t-bar,s:s,k:0});return;
       }
       var ovEl=html.classList.contains('plain')?null:s.querySelector('.ov');
-      if(html.classList.contains('plain')&&s.querySelector('.ov')&&h<=u+4){   // plain: overview fills a full screen too, content centred
-        var half=(u-h)/2,pt0=parseFloat(getComputedStyle(s).paddingTop)||0,pb1=parseFloat(getComputedStyle(s).paddingBottom)||0;
-        set(s,'paddingTop',(pt0+half)+'px');set(s,'paddingBottom',(pb1+half)+'px');plan.push({y:x.t-bar,s:s,k:0});return}
       if(ovEl&&h<=u+4){plan.push({y:x.t-bar-(u-h)/2,s:s,k:0,ov:[x.t,x.b]});return}  // overview pages keep their own short size
       if(h<=u+4){
         var ft=(s.classList.contains('about')&&d.querySelector('footer.end'))?d.querySelector('footer.end').offsetHeight:0;

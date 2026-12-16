@@ -44,3 +44,73 @@ html.plain h1,html.plain h2,html.plain h3,html.plain .decl,html.plain .stmt{font
 .pc.hv{width:44px;height:44px;margin:-22px 0 0 -22px}
 .pc.dn{width:10px;height:10px;margin:-5px 0 0 -5px}
 @media (hover:none),(pointer:coarse){.pc{display:none}}
+
+/* ===== v2 fonts: title = IBM Plex Sans KR (600), numerals = Pretendard ===== */
+html.plain{
+  --disp:"IBM Plex Sans KR","Pretendard","Apple SD Gothic Neo",sans-serif;
+  --num:"Pretendard","Apple SD Gothic Neo",sans-serif;
+}
+html.plain h1,html.plain h2,html.plain h3,html.plain .decl,html.plain .stmt,html.plain .lbl,html.plain .in-name,html.plain .nm{font-family:var(--disp);font-weight:600;letter-spacing:-.025em}
+html.plain .lbl.ko{font-family:var(--disp)}
+html.plain .pno b,html.plain .head .tag b{font-family:var(--num);font-weight:300}
+
+/* ===== cursor: hover size close to normal ===== */
+.pc.hv{width:22px;height:22px;margin:-11px 0 0 -11px}
+
+/* ===== no star shapes; page dots = colour only ===== */
+html.plain .st,html.plain .tile .mo .sp,html.plain .pst-hint::before{display:none!important}
+html.plain .sn a.on i{width:8px;height:8px;clip-path:none;border-radius:50%;background:var(--pink);opacity:1;transform:none}
+
+/* ===== legibility ===== */
+html.plain .webs-c em{color:currentColor;opacity:.6}
+html.plain .pj>.pg.gy,html.plain .pg.gy{--bg:#E4E4E1!important;background:#E4E4E1}
+
+/* ===== intro: 6 tiles ===== */
+html.plain .idx{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media (max-width:820px){html.plain .idx{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== Pawzzly 03: poster wall + flip posters on one screen ===== */
+@media (min-width:821px){
+  html.plain .head+.duo.pzc{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;column-gap:clamp(28px,4vw,64px)}
+  html.plain .head+.duo.pzc>figure.s1-12.an{display:block;grid-column:1;width:100%;margin:0;justify-self:stretch}
+  html.plain .head+.duo.pzc>figure.s1-12.an .an-s{width:100%;margin:0}
+  html.plain .head+.duo.pzc>figure.s1-12.an .an-s img{width:100%;max-height:none}
+  html.plain .head+.duo.pzc>figure.s1-12.an .an-l{grid-template-columns:1fr 1fr;gap:0 20px;margin-top:12px}
+  html.plain .head+.duo.pzc>figure.s1-12.an .an-l li{padding:5px 0}
+  html.plain .head+.duo.pzc>.pstr{grid-column:2;margin-top:0}
+  html.plain .duo.pzc .sp-top{display:none}
+  html.plain .duo.pzc .pst{flex-basis:calc((100% - var(--g))/2)}
+}
+
+/* ===== Baby Doe (신원미상) ===== */
+html.plain .swp2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:var(--s-xs)}
+html.plain .swp2-id{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.4vw,20px)}
+html.plain .swp2-id figure{margin:0}
+html.plain .swp2-id img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+html.plain .swp2-r{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:start}
+html.plain .swp2-doc{position:relative}
+html.plain .swp2-doc>img:not(.st2){display:block;width:100%;height:auto;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.14)}
+html.plain .swp2-doc .st2{position:absolute;left:-14%;bottom:-6%;width:66%;height:auto;transform:rotate(-5deg);mix-blend-mode:multiply}
+html.plain .swp2-l{grid-template-columns:1fr!important;align-self:center;margin:0}
+@media (max-width:820px){html.plain .swp2,html.plain .swp2-r{grid-template-columns:1fr}html.plain .swp2-doc{max-width:320px}}
+
+html.plain .swv{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:center;margin-top:var(--s-xs)}
+html.plain .swv .pzv{width:100%;margin:0}
+html.plain .swv .pzv video{aspect-ratio:1600/740;background:#111}
+html.plain .swv-s{display:grid;gap:clamp(12px,1.6vw,20px)}
+html.plain .swv-s figure{margin:0}
+html.plain .swv-s img{display:block;width:100%;height:auto;border-radius:8px}
+html.plain .swv-c{margin-top:18px;font-size:14px;line-height:1.7}
+html.plain .swv-c b{display:block;font-size:15px;font-weight:700;margin-bottom:2px}
+@media (max-width:820px){html.plain .swv{grid-template-columns:1fr}}
+
+html.plain .swb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;margin-top:var(--s-xs)}
+html.plain .swb-m{margin:0}
+html.plain .swb-m img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.14)}
+html.plain .swb-m figcaption{margin-top:12px;font-size:13px;line-height:1.6}
+html.plain .swb-m figcaption b{display:block;font-size:15px;font-weight:700}
+html.plain .swb-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+html.plain .swb-l li{display:flex;flex-direction:column;gap:6px;background:#F1F1EE;border-radius:10px;padding:10px;min-height:0}
+html.plain .swb-l img{display:block;width:100%;height:92px;object-fit:contain}
+html.plain .swb-l span{font-size:11.5px;font-weight:600;letter-spacing:.04em;opacity:.65}
+@media (max-width:820px){html.plain .swb{grid-template-columns:1fr}}
