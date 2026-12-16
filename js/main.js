@@ -954,11 +954,12 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
   }
   var rows=[].slice.call(d.querySelectorAll('.idx.px li'));
   if(rows.length){
-    rows[0].classList.add('on');
     rows.forEach(function(li){
       function on(){rows.forEach(function(r){r.classList.toggle('on',r===li)})}
       li.addEventListener('mouseenter',on);li.addEventListener('focusin',on);
     });
+    var ol=rows[0].parentNode;function off(){rows.forEach(function(r){r.classList.remove('on')})}
+    ol.addEventListener('mouseleave',off);ol.addEventListener('focusout',function(e){if(!ol.contains(e.relatedTarget))off()});
   }
   var IDS=['wyds-top','pawzzly-top','rira-top','popogela-top','babydoe-top','motion-top','about'];
   d.addEventListener('keydown',function(e){
