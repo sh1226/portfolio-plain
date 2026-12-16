@@ -730,6 +730,20 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
   });
 })(document,window);
 
+
+/* 여기어때 clips: per-video "sound on" button (only one video is unmuted at a time) */
+(function(d){
+  var vs=[].slice.call(d.querySelectorAll('.mc video'));if(!vs.length)return;
+  function sync(){vs.forEach(function(v){var b=v.parentNode.querySelector('.snd');if(b){var on=!v.muted;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')}})}
+  vs.forEach(function(v){
+    var f=v.parentNode,b=d.createElement('button');b.type='button';b.className='snd';b.setAttribute('aria-pressed','false');
+    b.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path class="w" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="s1">소리 켜기</span><span class="s2">소리 끄기</span>';
+    b.addEventListener('click',function(e){e.stopPropagation();var turnOn=v.muted;vs.forEach(function(o){o.muted=true});if(turnOn){v.muted=false;v.volume=.8;var p=v.play();if(p&&p.catch)p.catch(function(){})}sync()});
+    f.appendChild(b);
+  });
+  d.addEventListener('visibilitychange',function(){if(d.hidden){vs.forEach(function(o){o.muted=true});sync()}});
+})(document);
+
 /* auto-hiding top bar (desktop): visible on the first screen, comes back at the top edge */
 (function(d,w){
   if(!(w.matchMedia&&w.matchMedia('(min-width:821px) and (hover:hover)').matches))return;
