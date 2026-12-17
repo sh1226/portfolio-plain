@@ -420,3 +420,12 @@ html.plain .cover .fest{align-self:flex-start;width:max-content;max-width:100%}
   html.plain .intro .in-name{margin-top:clamp(8px,1.5vh,16px)}
   html.plain .txt2>p{margin-top:clamp(6px,.6vw,9px)}
 }
+
+/* v14 unify intro text: same title size, same body column, top-aligned */
+@media (min-width:821px){
+  html.plain .txt2>div{grid-column:1/6}
+  html.plain .txt2>p{grid-column:7/13;margin-top:var(--ebh,28px)}
+  html.plain .txt2 .lbl,html.plain .webs-l .lbl,html.plain .wya-r .lbl{font-size:clamp(22px,2.4vw,34px);line-height:1.35;margin:6px 0 0;text-wrap:balance}
+  html.plain .webs,html.plain .wya{align-items:start}
+  html.plain .webs-l .note,html.plain .wya-r .note{margin-top:16px}
+}
