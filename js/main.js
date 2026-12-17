@@ -593,7 +593,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
   };
   ['wheel','touchstart'].forEach(function(ev){w.addEventListener(ev,cancel,{passive:true})});
   var hint=d.createElement('div');hint.className='kh';hint.setAttribute('aria-hidden','true');
-  hint.innerHTML='<kbd>←</kbd><kbd>→</kbd> <kbd>↑</kbd><kbd>↓</kbd> 키로 넘기기<s></s><kbd>F</kbd> 전체화면<s></s><kbd>1</kbd>–<kbd>7</kbd> 프로젝트 이동';
+  hint.innerHTML='<kbd>←</kbd><kbd>→</kbd> <kbd>↑</kbd><kbd>↓</kbd> 키로 넘기기<s></s><kbd>F</kbd> 전체화면<s></s><kbd>1</kbd>–<kbd>7</kbd> 프로젝트 이동<s></s><kbd>0</kbd> 처음';
   var fine=w.matchMedia&&w.matchMedia('(hover:hover) and (pointer:fine)').matches;
   if(fine){d.body.appendChild(hint);setTimeout(function(){hint.classList.add('on')},1200);setTimeout(hide,9000)}
   function hide(){hint.classList.remove('on')}
