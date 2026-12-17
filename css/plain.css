@@ -429,3 +429,4 @@ html.plain .cover .fest{align-self:flex-start;width:max-content;max-width:100%}
   html.plain .webs,html.plain .wya{align-items:start}
   html.plain .webs-l .note,html.plain .wya-r .note{margin-top:16px}
 }
+/* v15 compact usage card (WYDS 06) */ @media (min-width:821px){ html.plain .a2m{padding:18px 22px} html.plain .a2t{padding-bottom:8px} html.plain .a2v li{padding:6px 0} html.plain .a2n{margin:10px 0 6px} html.plain .a2hs{gap:5px} html.plain .a2h{padding:6px 12px} }
