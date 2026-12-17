@@ -303,6 +303,7 @@ window.__EN={
 "커뮤니케이션 디자인 전공": "Communication Design major",
 "2021 입학 · 재학 중": "Enrolled 2021 · Currently studying",
 "외주 디자인 작업": "Freelance design work",
+"단편영화 〈신원미상〉 그래픽 디자인": "Key graphic design, short film Baby Doe",
 "제2회 바이오헬스산업 캐릭터 공모전 입상": "Award, 2nd Bio-Health Industry Character Contest",
 "디자인 특허 등록": "Registered design patent",
 "PDF로 저장": "Save as PDF",
