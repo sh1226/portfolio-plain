@@ -439,4 +439,9 @@ window.__EN={
 "밝고 매끈한 미래가 아니라 낡고 어두운 근미래라는 감독의 톤을 기준으로, 메인 그래픽 디자이너로서 공무원증과 서류, 홈캠 화면, 뉴스 방송 그래픽을 만들었습니다.": "Following the director's tone of a worn, dark near future rather than a bright, sleek one, I made the ID cards, documents, home-cam screens and news graphics as key graphic designer.",
 "형사 두 명의 공무원증, 눌러서 넘겨볼 수 있습니다": "Two detectives' ID cards; click to flip through",
 "익숙한 것을 낯설게 보고, 보이지 않던 이야기를 찾아 감각과 위트로 보이게 만듭니다": "I look at the familiar from a new angle, find the stories no one sees, and make them visible with sense and wit",
+"05 신원미상": "05 Baby Doe",
+"06 여기어때 × 고전게임": "06 Yeogi-eottae × Retro Games",
+"전서현 · Communication Design": "Jeon Seohyun · Communication Design",
+"여행을 떠나는 설렘을,": "The thrill of setting off on a trip,",
+"누구나 아는 게임의 문법으로": "in the grammar of games everyone knows",
 };

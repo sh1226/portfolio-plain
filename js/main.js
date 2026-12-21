@@ -560,7 +560,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
     if(plan.length)all=plan.map(function(p){return p.y});
     else units().forEach(function(x){unitStops(x,bar,vh).forEach(function(p){all.push(p)})});
     all=all.map(function(p){return Math.max(0,Math.min(max,Math.round(p)))}).sort(function(a,b){return a-b});
-    all.unshift(0);if(max-all[all.length-1]>120)all.push(max);var out=[];all.forEach(function(p){if(!out.length||p-out[out.length-1]>=30)out.push(p)});return out;
+    all=all.filter(function(p){return p<=0||p>=90});all.unshift(0);if(max-all[all.length-1]>120)all.push(max);var out=[];all.forEach(function(p){if(!out.length||p-out[out.length-1]>=30)out.push(p)});return out;
   }
   w.__pgReady=function(){return desk()&&plan.length>0};w.__pgRaw=function(){return plan};w.__pgStops=stops;w.__pgPlan=function(){return plan.map(function(p){return [Math.round(p.y),(p.s.closest('article')||p.s).id,(p.s.querySelector('.tag')||{}).textContent,p.k]})};
   function yFor(el){
@@ -862,7 +862,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
   function load(ok,no){
     if(w.__EN)return ok();
     if(pending){pending.push(ok);return}
-    pending=[ok];var s=d.createElement('script');s.src='js/en.js?v=76';
+    pending=[ok];var s=d.createElement('script');s.src='js/en.js?v=77';
     s.onload=function(){var q=pending;pending=null;q.forEach(function(f){f()})};
     s.onerror=function(){pending=null;no()};d.head.appendChild(s);
   }
@@ -983,7 +983,7 @@ v.addEventListener('seeking',function(){if(end&&(v.currentTime<+([].filter.call(
     var a=d.getElementById(id);if(!a)return;
     html.classList.add('pv');html.setAttribute('data-pj',id);
     PJ.forEach(function(p){var x=d.getElementById(p);if(x)x.classList.toggle('is-cur',p===id)});
-    eager(a);lay();w.scrollTo(0,0);
+    eager(a);fb(a);buildIx(a);lay();w.scrollTo(0,0);
     [].forEach.call(a.querySelectorAll('.rv'),function(e){e.classList.add('in')});
     if(push&&history.pushState)history.pushState({pj:id},'','#'+id);
     d.title=(a.querySelector('.cover h1')||{}).textContent+' — 전서현 Portfolio';
@@ -998,6 +998,26 @@ v.addEventListener('seeking',function(){if(end&&(v.currentTime<+([].filter.call(
     if(push&&history.pushState)history.pushState({},'','#'+(target||'top'));
     d.title='전서현 Portfolio';
   }
+  /* full-bleed figures inside the narrow page column */
+  function fb(a){var cw=d.documentElement.clientWidth;
+    [].forEach.call((a||d).querySelectorAll('.fbx'),function(f){f.style.width='';f.style.marginLeft='';
+      if(!html.classList.contains('pv')||w.innerWidth<821)return;
+      var l=f.getBoundingClientRect().left;f.style.width=cw+'px';f.style.marginLeft=(-l)+'px';f.style.setProperty('--fbl',l+'px')})}
+  function cover(){var a=d.querySelector('article.pj.is-cur');if(!a)return;var si=a.querySelector('.pj-in');if(!si)return;var r=si.getBoundingClientRect(),hit=false;
+    [].forEach.call(a.querySelectorAll('.fbx'),function(f){var q=f.getBoundingClientRect();if(q.bottom>r.top+8&&q.top<r.bottom-8)hit=true});si.classList.toggle('hid',hit)}
+  w.addEventListener('scroll',cover,{passive:true});
+  w.addEventListener('resize',function(){var a=d.querySelector('article.pj.is-cur');if(a)fb(a)});
+  /* left index: one line per page of the project */
+  var ixL=[],ixS=[];
+  function buildIx(a){var ol=a.querySelector('.pj-ix');if(!ol)return;ol.innerHTML='';ixL=[];ixS=[];
+    var secs=[].slice.call(a.querySelectorAll(':scope > section.pg:not(.pnx)')),n=0;
+    secs.forEach(function(sc,i){var t=sc.querySelector('.head .tag'),lb=i===0?'Cover':(t?t.textContent.replace(/^\s*\d+\s*/,''):'');
+      if(!lb)return;n++;var li=d.createElement('li'),l=d.createElement('a');l.href='#';l.innerHTML='<span>'+(n<10?'0':'')+n+'</span>'+lb;
+      l.addEventListener('click',function(e){e.preventDefault();if(w.__pg)w.__pg.toSection(sc)});
+      li.appendChild(l);ol.appendChild(li);ixL.push(l);ixS.push(sc)});
+    hi()}
+  function hi(){if(!ixS.length)return;var y=w.innerHeight*.45,k=0;ixS.forEach(function(sc,i){if(sc.getBoundingClientRect().top<=y)k=i});ixL.forEach(function(l,i){l.classList.toggle('on',i===k)})}
+  w.addEventListener('scroll',hi,{passive:true});
   w.__view={enter:enter,home:home};
   function route(hash,push){
     var id=(hash||'').replace('#','');
