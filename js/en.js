@@ -519,5 +519,10 @@ window.__EN={
 "곡선으로만 이어진 글자 위에 캐릭터와 7 모양 콘을 얹었습니다. 부드러운 질감은 글자에, 이동의 서사는 콘에 나눠 담았습니다.": "A character and a 7-shaped cone sit on letters made only of curves. The soft texture lives in the letters, the story of the journey in the cone.",
 "포포": "Popo",
 "젤라또와 바다새를 결합한 캐릭터입니다. 7번 국도와 플레이버 구성을 반영해 일곱 마리로 만들었습니다.": "A character combining gelato and a seabird. Reflecting Route 7 and the flavor line-up, there are seven of them.",
-"숙박 플랫폼 여기어때가 고전게임과 콜라보한다면 어떤 광고가 될지 상상하며 시작했습니다. 모든 오브젝트가 한 화면에서 맞물리도록 기준 칸을 먼저 정하고, 그 칸에 맞춰 그렸습니다.": "It began by imagining what an ad would look like if the stay platform Yeogieottae collaborated with a classic game. I set a base grid cell first so every object fits together on one screen, and drew everything to it."
+"숙박 플랫폼 여기어때가 고전게임과 콜라보한다면 어떤 광고가 될지 상상하며 시작했습니다. 모든 오브젝트가 한 화면에서 맞물리도록 기준 칸을 먼저 정하고, 그 칸에 맞춰 그렸습니다.": "It began by imagining what an ad would look like if the stay platform Yeogieottae collaborated with a classic game. I set a base grid cell first so every object fits together on one screen, and drew everything to it.",
+"보호동물 입양 과정에서 특정 품종이나 어리고 건강한 동물에게 관심이 집중되는 현상에 주목했습니다. 퍼즐리는 각 동물의 성격과 개성을 시각적인 아이덴티티로 표현해, 그동안 충분히 주목받지 못했던 동물도 자신만의 매력으로 새로운 가족을 만날 수 있도록 제안하는 브랜드입니다.": "In shelter adoption, attention tends to go to certain breeds and to young, healthy animals. Pawzzly turns each animal's personality into a visual identity, so animals that were overlooked can meet a new family through their own charm.",
+"백내장이 있는 강아지, 노견, 한쪽 눈을 잃은 고양이까지 다양한 보호동물을 매거진의 표지 모델로 조명했습니다. 각 동물의 성격에 맞춰 서체와 컬러, 그래픽을 다르게 구성했습니다.": "A dog with cataracts, a senior dog, a cat who lost one eye: shelter animals of every kind become magazine cover models, with type, color and graphics set to each one's personality.",
+"익숙한 일상에서 낯선 이야기를 발견하고,": "I find unfamiliar stories in the everyday",
+"위트 있는 시각 언어로 전달합니다.": "and tell them in a witty visual language.",
+"여기어때": "Yeogieottae"
 };
