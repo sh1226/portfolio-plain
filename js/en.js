@@ -530,4 +530,13 @@ window.__EN={
 "영화의 세계관에 맞춰 소품에 들어가는 작은 정보와 종이의 질감까지 설계했습니다.": "Designed the props down to their small print and paper texture to fit the film's world.",
 "7번 국도라는 숫자를 젤라또 콘의 형태로 풀었습니다.": "Turned the number of Route 7 into the shape of a gelato cone.",
 "장면별 보기": "Chapters",
+"3인 팀 프로젝트 ·": "3-person team project ·",
+"기여도 40%": "40% contribution",
+"기여도 45%": "45% contribution",
+"기여도 55%": "55% contribution",
+"영화 협업 ·": "Film collaboration ·",
+"그래픽 디자인": "Graphic design",
+"〈신원미상〉 Baby Doe": "Baby Doe",
+"조희수 감독 ·": "Dir. Heesoo Jo ·",
+"영화 속 시대와 분위기에 어울리도록 서류의 활자부터 종이의 질감, 인쇄의 흔적까지 세심하게 조율했습니다.": "Tuned everything to the era and mood of the film, from the document type to the paper texture and traces of printing.",
 };

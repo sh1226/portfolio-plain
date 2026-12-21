@@ -377,7 +377,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
   }
   function set(el,prop,val){touched.push([el,prop]);el.style[prop]=val}
   function clear(){spacers.forEach(function(x){if(x.parentNode)x.parentNode.removeChild(x)});spacers=[];
-    touched.forEach(function(t){t[0].style[t[1]]=''});touched=[]}
+    touched.forEach(function(t){if(t[1].indexOf('--')===0)t[0].style.removeProperty(t[1]);else t[0].style[t[1]]=''});touched=[]}
   function padBottom(s,add){var pb=parseFloat(getComputedStyle(s).paddingBottom)||0;set(s,'paddingBottom',Math.max(0,pb+add)+'px')}
   function firstInDom(list){return list.slice().sort(function(a,b){return a.compareDocumentPosition(b)&4?-1:1})[0]}
   function spacerBefore(leaf){
@@ -396,6 +396,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
   function anc(vh){return Math.min(200,Math.max(128,vh*.17))}
   function stopFor(s,vh){
     if(html.classList.contains('fs'))return top(s);
+    if(s.classList.contains('x-cov'))return top(s);
     var xw=s.querySelector('.x-w'),kids=xw?[].filter.call(xw.children,function(c){return !c.classList.contains('x-mt')&&c.offsetHeight>0}):[];
     if(!kids.length)return top(s);
     var t=Math.min.apply(null,kids.map(function(c){return top(c)+(c.classList.contains('x-opt')?(parseFloat(getComputedStyle(c).getPropertyValue('--oy'))||0)*c.offsetHeight:0)})),b=Math.max.apply(null,kids.map(function(c){return top(c)+c.offsetHeight}));
@@ -408,6 +409,16 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
     if(!desk())return;
     html.classList.add('measuring');
     var bar=barH(),vh=w.innerHeight,u=vh-bar;planBar=bar;
+    // scroll mode: a wide cover would leave the lower half empty, so the cover (image + its panel) moves to the optical centre.
+    // Only two vertical positions exist: the shared top line (--A) and this optical-centre position.
+    if(html.classList.contains('pv')&&!html.classList.contains('fs')){
+      var cv=d.querySelector('article.pj.is-cur>section.x-cov'),art=cv&&cv.parentNode;
+      if(cv){var xw=cv.querySelector('.x-w'),ks=xw?[].filter.call(xw.children,function(c){return !c.classList.contains('x-mt')&&c.offsetHeight>0}):[];
+        var hh=ks.length?Math.max.apply(null,ks.map(function(c){return c.offsetHeight})):0,A=anc(vh),pn=art.querySelector('.pj-p'),ph=pn?pn.offsetHeight:0,gh=Math.max(hh,ph);
+        var spare=vh-A-56-gh,off=spare>vh*.16?Math.round(vh*.06):0;   // one fixed optical step, not a per-image value
+        if(vh-A-56-hh<0)off=Math.max(72,vh-56-hh)-A;   // tall cover: lift it so it is not cut
+        cv.style.setProperty('padding-top',(A+off)+'px','important');touched.push([cv,'paddingTop']);art.style.setProperty('--co',off+'px');touched.push([art,'--co']);}
+    }
     [].forEach.call(d.querySelectorAll('section.pg'),function(s){
       if(!s.offsetHeight)return;
       var x=unitOf(s),h=x.b-x.t;
@@ -621,7 +632,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
   };
   ['wheel','touchstart'].forEach(function(ev){w.addEventListener(ev,cancel,{passive:true})});
   var hint=d.createElement('div');hint.className='kh';hint.setAttribute('aria-hidden','true');
-  hint.innerHTML='<kbd>←</kbd><kbd>→</kbd> 페이지 이동<s></s><kbd>F</kbd> 전체화면<s></s><kbd>1</kbd>–<kbd>6</kbd> 프로젝트<s></s><kbd>7</kbd> About<s></s><kbd>0</kbd> 처음으로';
+  hint.innerHTML='<kbd>F</kbd> 전체화면에서 <kbd>←</kbd><kbd>→</kbd> 페이지 이동<s></s><kbd>1</kbd>–<kbd>6</kbd> 프로젝트<s></s><kbd>7</kbd> About<s></s><kbd>0</kbd> 처음으로';
   var fine=w.matchMedia&&w.matchMedia('(hover:hover) and (pointer:fine)').matches;
   var kb=d.createElement('button');kb.type='button';kb.className='kh-b';kb.setAttribute('aria-label','키보드 단축키 보기');
   kb.innerHTML='<svg viewBox="0 0 24 16" aria-hidden="true"><rect x=".75" y=".75" width="22.5" height="14.5" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 5h1.5M9 5h1.5M13 5h1.5M17 5h1.5M5 8.5h1.5M9 8.5h1.5M13 8.5h1.5M17 8.5h1.5M7 12h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
@@ -647,6 +658,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
       hide();return;
     }
     if(!dir)return;
+    if(!d.fullscreenElement&&!html.classList.contains('fs'))return;   // paging only in fullscreen presentation; normal windows scroll freely
     e.preventDefault();hide();step(dir);
   });
 })(document,window);
@@ -892,7 +904,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
   function load(ok,no){
     if(w.__EN)return ok();
     if(pending){pending.push(ok);return}
-    pending=[ok];var s=d.createElement('script');s.src='js/en.js?v=82';
+    pending=[ok];var s=d.createElement('script');s.src='js/en.js?v=83';
     s.onload=function(){var q=pending;pending=null;q.forEach(function(f){f()})};
     s.onerror=function(){pending=null;no()};d.head.appendChild(s);
   }
