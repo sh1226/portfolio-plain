@@ -524,5 +524,10 @@ window.__EN={
 "백내장이 있는 강아지, 노견, 한쪽 눈을 잃은 고양이까지 다양한 보호동물을 매거진의 표지 모델로 조명했습니다. 각 동물의 성격에 맞춰 서체와 컬러, 그래픽을 다르게 구성했습니다.": "A dog with cataracts, a senior dog, a cat who lost one eye: shelter animals of every kind become magazine cover models, with type, color and graphics set to each one's personality.",
 "익숙한 일상에서 낯선 이야기를 발견하고,": "I find unfamiliar stories in the everyday",
 "위트 있는 시각 언어로 전달합니다.": "and tell them in a witty visual language.",
-"여기어때": "Yeogieottae"
+"여기어때": "Yeogieottae",
+"야생동물 보호에 팬클럽이라는 익숙한 참여 방식을 가져왔습니다.": "Brought the familiar format of a fan club to wildlife protection.",
+"커피 한 잔 뒤에 숨은 생산과 소비의 과정을 조사하고, 고발 대신 포스터 속을 구석구석 들여다보는 놀이로 풀었습니다.": "Researched the production and consumption hidden behind a cup of coffee, and turned it into a poster to explore corner by corner rather than an accusation.",
+"영화의 세계관에 맞춰 소품에 들어가는 작은 정보와 종이의 질감까지 설계했습니다.": "Designed the props down to their small print and paper texture to fit the film's world.",
+"7번 국도라는 숫자를 젤라또 콘의 형태로 풀었습니다.": "Turned the number of Route 7 into the shape of a gelato cone.",
+"장면별 보기": "Chapters",
 };
