@@ -1394,3 +1394,9 @@ html.plain .ab-pj{color:#6b6862}
 @media (max-width:820px){html.plain .ab1 .ab-k li{grid-template-columns:1fr!important}html.plain .ab1 .ab-k span,html.plain .ab1 .ab-k .ab-pj{grid-column:1!important}}
 @media (min-width:821px){html.plain.pv:not(.fs) article.pj.is-cur .pj-p[data-k="0"]{position:relative;top:var(--co,0px)}}
 @media (min-width:821px){html.plain .about.ab1{padding-top:clamp(56px,14svh,170px)!important}}
+@media (min-width:821px){
+html.plain .hr-bot{--hf:clamp(20px,1.75vw,28px)}
+html.plain .hr-line{font-size:var(--hf)!important;line-height:calc(var(--hf) * 1.5)!important}
+html.plain .hr-info{row-gap:0!important;line-height:calc(var(--hf) * 1.5)!important}
+html.plain .hr-info dt,html.plain .hr-info dd{line-height:inherit!important}
+}
