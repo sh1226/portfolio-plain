@@ -438,4 +438,5 @@ window.__EN={
 "〈신원미상〉은 감시체계가 일상이 된 2050년 대한민국에서 신원 미등록 아동 조직 ‘노란 양떼들’을 추적하는 형사의 이야기입니다.": "Baby Doe follows a detective tracking the Yellow Lambs, an organization of unregistered children, in a 2050 Korea where surveillance is everyday life.",
 "밝고 매끈한 미래가 아니라 낡고 어두운 근미래라는 감독의 톤을 기준으로, 메인 그래픽 디자이너로서 공무원증과 서류, 홈캠 화면, 뉴스 방송 그래픽을 만들었습니다.": "Following the director's tone of a worn, dark near future rather than a bright, sleek one, I made the ID cards, documents, home-cam screens and news graphics as key graphic designer.",
 "형사 두 명의 공무원증, 눌러서 넘겨볼 수 있습니다": "Two detectives' ID cards; click to flip through",
+"익숙한 것을 낯설게 보고, 보이지 않던 이야기를 찾아 감각과 위트로 보이게 만듭니다": "I look at the familiar from a new angle, find the stories no one sees, and make them visible with sense and wit",
 };
