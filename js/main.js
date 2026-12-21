@@ -144,7 +144,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
     dots.className='fan-dots';
     var dt=it.map(function(e,i){var b=d.createElement('button');b.type='button';b.setAttribute('aria-label',(i+1)+'번째 화면');b.addEventListener('click',function(){go(i)});dots.appendChild(b);return b});
     ctl.appendChild(bp);ctl.appendChild(dots);ctl.appendChild(bn);f.parentNode.insertBefore(ctl,f.nextSibling);
-    function off(i){var o=((i-cur)%n+n)%n;if(o>half)o-=n;return o}
+    function off(i){return i-cur}
     function render(){
       it.forEach(function(el,i){
         var o=off(i),old=prev[i];
@@ -156,7 +156,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
       });
       dt.forEach(function(b,i){b.setAttribute('aria-current',i===cur?'true':'false')});
     }
-    function go(i){cur=((i%n)+n)%n;render()}
+    function go(i){cur=Math.max(0,Math.min(n-1,i));render();bp.disabled=cur===0;bn.disabled=cur===n-1}
     bp.addEventListener('click',function(){go(cur-1)});
     bn.addEventListener('click',function(){go(cur+1)});
     f.addEventListener('click',function(e){
@@ -167,7 +167,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
     f.addEventListener('touchend',function(e){if(ts===null)return;var dx=e.changedTouches[0].clientX-ts;ts=null;if(Math.abs(dx)>40)go(cur+(dx<0?1:-1))},{passive:true});
     f.setAttribute('tabindex','0');
     f.addEventListener('keydown',function(e){if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1)});
-    it.forEach(function(el,i){prev[i]=off(i)});render();
+    it.forEach(function(el,i){prev[i]=off(i)});go(cur);
   });
 })(document);
 
@@ -995,7 +995,7 @@ v.addEventListener('seeking',function(){if(end&&(v.currentTime<+([].filter.call(
     var was=html.getAttribute('data-pj');
     html.classList.remove('pv');html.removeAttribute('data-pj');
     PJ.forEach(function(p){var x=d.getElementById(p);if(x)x.classList.remove('is-cur')});
-    lay();
+    lay();if((target||'top')==='top'&&w.__hnPlay)w.__hnPlay();
     var el=d.getElementById(target||'top');
     w.scrollTo(0,el&&target!=='top'?Math.max(0,yOf(el)):0);
     if(push&&history.pushState)history.pushState({},'','#'+(target||'top'));
@@ -1051,4 +1051,25 @@ v.addEventListener('seeking',function(){if(end&&(v.currentTime<+([].filter.call(
   var ix=[].slice.call(d.querySelectorAll('.wk-ix a')),cards=[].slice.call(d.querySelectorAll('.wk'));
   function upd(){var y=w.innerHeight*.5,k=-1;cards.forEach(function(c,i){var r=c.getBoundingClientRect();if(r.top<=y&&r.bottom>y)k=i});ix.forEach(function(a,i){a.classList.toggle('on',i===k)})}
   w.addEventListener('scroll',upd,{passive:true});upd();
+})(document,window);
+/* hero name: pieces fly in and lock into letters */
+(function(d,w){
+  var h=d.querySelector('.hr-name .hn');if(!h)return;
+  var t=h.textContent,k=0,first=null;h.textContent='';h.setAttribute('aria-hidden','true');
+  t.split('').forEach(function(c){
+    if(c===' '){var sp=d.createElement('span');sp.className='hn-sp';h.appendChild(sp);return}
+    var L=d.createElement('span');L.className='hl';
+    for(var j=0;j<3;j++){var p=d.createElement('span');p.className='hp hp'+j;p.textContent=c;
+      var dir=((k+j)%2?1:-1),dist=.6+((k*37+j*53)%90)/100;
+      p.style.setProperty('--dx',(dir*dist).toFixed(2)+'em');p.style.setProperty('--d',(k*60+j*110)+'ms');L.appendChild(p)}
+    if(c==='O'&&!first)first=L;
+    h.appendChild(L);k++;
+  });
+  var ln=d.createElement('i');ln.className='hn-ln';h.appendChild(ln);
+  if(first){var dot=d.createElement('i');dot.className='hn-dot';first.appendChild(dot)}
+  function play(){h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}
+  w.__hnPlay=play;
+  var go=function(){setTimeout(play,250)};
+  (d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve()).then(go);
+  h.parentNode.addEventListener('mouseenter',function(){if(!h.classList.contains('busy')){h.classList.add('busy');play();setTimeout(function(){h.classList.remove('busy')},2200)}});
 })(document,window);

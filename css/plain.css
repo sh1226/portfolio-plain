@@ -1117,3 +1117,43 @@ html.plain .x-props .swp2-doc>img:not(.st2){width:100%;height:auto}
 html.plain .x-props .idc{width:70%;aspect-ratio:851/1349}
 html.plain .x-props .idc-s,html.plain .x-props .idc-s img{width:100%;height:100%}
 }
+/* ===== v21 ===== */
+/* black footer only on the home view */
+html.plain.pv footer.end{display:none!important}
+/* everything on a page starts on the same top line */
+@media (min-width:821px){
+html.plain.pv article.pj.is-cur .x-w>*:not(.x-mt),html.plain.pv article.pj.is-cur .x-w>*:not(.x-mt)>*:first-child{margin-top:0!important}
+html.plain.pv article.pj.is-cur .a2g,html.plain.pv article.pj.is-cur .a2m,html.plain.pv article.pj.is-cur .a2r{margin-top:0!important}
+html.plain.pv article.pj.is-cur .pj-in{top:calc(var(--T) - 5px)!important}
+}
+/* app carousel: starts at 01, no wrap */
+html.plain .fan .fs:is([data-o="3"],[data-o="4"],[data-o="5"]){transform:translateX(calc(var(--x2)*1.5)) scale(var(--s2));opacity:0;pointer-events:none;z-index:0}
+html.plain .fan .fs:is([data-o="-3"],[data-o="-4"],[data-o="-5"]){transform:translateX(calc(var(--x2)*-1.5)) scale(var(--s2));opacity:0;pointer-events:none;z-index:0}
+html.plain .fan-ctl button[disabled]{opacity:.25;pointer-events:none}
+/* phones side by side */
+html.plain .x-phones{gap:clamp(24px,3vw,56px)}
+html.plain .x-phone{border-radius:7% / 3.2%;box-shadow:0 24px 56px rgba(0,40,70,.18)}
+/* truck: hover shows the mockup */
+@media (hover:hover){html.plain .x-swap:hover img.a{opacity:0}html.plain .x-swap:hover img.b{opacity:1}}
+/* hero: centered name with line-piece entrance */
+html.plain .hr-top{align-items:center!important;justify-content:center!important}
+html.plain .hr-top .hr-name{align-self:center!important;text-align:center!important;margin:0!important;line-height:1}
+html.plain .hn{position:relative;display:inline-flex;align-items:baseline;white-space:nowrap;letter-spacing:.04em;color:#1a1a1a}
+html.plain .hl{position:relative;display:inline-block}
+html.plain .hp{display:block}
+html.plain .hp1,html.plain .hp2{position:absolute;left:0;top:0}
+html.plain .hp0{clip-path:inset(-10% -5% 64% -5%)}
+html.plain .hp1{clip-path:inset(36% -5% 30% -5%)}
+html.plain .hp2{clip-path:inset(70% -5% -10% -5%)}
+html.plain .hn-sp{display:inline-block;width:.42em}
+html.plain .hn-ln{position:absolute;left:-6%;right:-6%;top:52%;height:2px;background:#1a1a1a;transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+html.plain .hn-dot{position:absolute;left:50%;top:50%;width:.26em;height:.26em;margin:-.13em 0 0 -.13em;border-radius:50%;background:#FF6A9E;transform:scale(0)}
+html.plain .hn.go .hp{animation:hpIn .95s cubic-bezier(.16,.9,.1,1) both;animation-delay:calc(var(--d) + .35s)}
+html.plain .hn.go .hn-ln{animation:hnLn 1.1s cubic-bezier(.6,0,.2,1) both}
+html.plain .hn.go .hn-dot{animation:hnDot .7s cubic-bezier(.3,1.7,.5,1) 1.75s both}
+@keyframes hpIn{0%{opacity:0;transform:translateX(var(--dx))}30%{opacity:1}100%{opacity:1;transform:none}}
+@keyframes hnLn{0%{transform:scaleX(0);transform-origin:0 50%}45%{transform:scaleX(1);transform-origin:0 50%}46%{transform-origin:100% 50%}100%{transform:scaleX(0);transform-origin:100% 50%}}
+@keyframes hnDot{from{transform:scale(0)}to{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){html.plain .hn.go .hp,html.plain .hn.go .hn-ln{animation:none}html.plain .hn .hn-dot{transform:scale(1)}}
+html.plain .hr-name .hn{display:inline-flex!important}
+html.plain .hr-name .hl,html.plain .hr-name .hn-sp{display:inline-block!important}
