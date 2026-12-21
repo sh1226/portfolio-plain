@@ -723,7 +723,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
 
 /* Pawzzly motion video plays only while it is on screen */
 (function(d,w){
-  var v=[].slice.call(d.querySelectorAll('.pzv video,.riv video,.xr video'));if(!v.length||!('IntersectionObserver' in w))return;
+  var v=[].slice.call(d.querySelectorAll('.pzv video,.riv video'));if(!v.length||!('IntersectionObserver' in w))return;
   var rm=w.matchMedia&&w.matchMedia('(prefers-reduced-motion:reduce)').matches;if(rm)return;
   var io=new IntersectionObserver(function(es){es.forEach(function(e){var m=e.target;if(e.isIntersecting){if(m.dataset.hold)return;var p=m.play();if(p&&p.catch)p.catch(function(){})}else m.pause()})},{threshold:.35});
   v.forEach(function(m){io.observe(m);
