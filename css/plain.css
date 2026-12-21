@@ -1260,3 +1260,36 @@ html.plain.pv[data-pj="babydoe"] body{background:#1c1c1b}
 html.plain.pv[data-pj="babydoe"] .kh-b{color:#f2f1ec}
 @media (min-width:821px){html.plain.pv article.pj.is-cur>section.pg.x.x-web>.wrap.x-w>.webs{height:100%!important}}
 html.plain.pv #babydoe .x-tile{background:#EEEDE9}
+/* v25 cone & cups: cups left, cone anchored bottom-right so the wrist leaves the frame */
+html.plain .x-duo2{position:relative;background:#CFE7F7;overflow:hidden}
+html.plain .x-duo2 img{position:absolute;width:auto!important;max-width:none!important;object-fit:contain!important}
+html.plain .x-duo2 .cups{height:78%!important;left:12%;top:50%;transform:translateY(-50%)}
+html.plain .x-duo2 .cone{height:94%!important;right:0;bottom:0}
+/* v25 hero name: centreline trim-path reveal */
+html.plain .hn-g{fill:#1a1a1a}
+html.plain .hn-m{fill:none;stroke:#fff;stroke-width:100;stroke-linecap:butt;stroke-linejoin:miter}
+html.plain .hn-v{fill:none;stroke:#1a1a1a;stroke-width:75;stroke-linecap:butt;stroke-linejoin:miter;display:none}
+html.plain .hn.anim .hn-v{display:inline}
+/* ===== v26: shared top line (label ↔ work), scroll mode vs presentation (fullscreen) mode ===== */
+@media (min-width:821px){
+html.plain.pv{--A:clamp(128px,17svh,200px);--GP:clamp(100px,13svh,150px)}
+/* left column: the category label starts on the anchor line */
+html.plain.pv article.pj.is-cur .pj-back{margin-bottom:calc(var(--A) - 99px)!important}
+/* common: work starts at the top of its box, never floats to the middle */
+html.plain.pv article.pj.is-cur>section.pg.x>.wrap.x-w{display:flex!important;flex-direction:column;justify-content:flex-start!important}
+/* scroll mode: sections take their content height, even gaps between them */
+html.plain.pv:not(.fs) article.pj.is-cur>section.pg.x{height:auto!important;padding:0 var(--R) var(--GP) var(--MX)!important}
+html.plain.pv:not(.fs) article.pj.is-cur>section.pg.x>.wrap.x-w{height:auto!important}
+html.plain.pv:not(.fs) article.pj.is-cur>section.pg.x>.wrap.x-w>*:not(.x-mt){max-height:none}
+html.plain.pv:not(.fs) article.pj.is-cur>section.pg.x.x-cov{min-height:100svh!important;padding-top:var(--A)!important}
+html.plain.pv:not(.fs) article.pj.is-cur>section.pg.x.pnx{min-height:calc(100svh - var(--A))!important;padding-bottom:0!important}
+html.plain.pv:not(.fs) article.pj.is-cur>section.pg.x.x-web>.wrap.x-w>.webs{height:calc(100svh - var(--A) - var(--B))!important}
+/* presentation mode: one slide per screen; the work sits on the anchor line and only moves up when it is too tall */
+html.plain.pv.fs article.pj.is-cur>section.pg.x>.wrap.x-w::before{content:"";display:block;flex:0 1 calc(var(--A) - var(--T));min-height:0}
+html.plain.pv.fs article.pj.is-cur>section.pg.x.x-web>.wrap.x-w>.webs{height:calc(100% - var(--A) + var(--T))!important}
+/* composition: optical correction for artwork whose visible edge sits inside its file (--oy = empty share at the top) */
+html.plain.pv article.pj.is-cur .x-opt{transform:translateY(calc(var(--oy,0) * -100%))}
+html.plain.pv article.pj.is-cur :is(.x-an,.x-props,.x-sys){height:auto!important}
+html.plain.pv:not(.fs) article.pj.is-cur .x-pst .pstr{height:var(--H)}
+html.plain.pv article.pj.is-cur>section.pg.x.pnx>.wrap.x-w{gap:0!important}
+}

@@ -387,6 +387,14 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
     n.parentNode.insertBefore(sp,n);spacers.push(sp);return sp;
   }
   function bandTop(list){return Math.min.apply(null,list.map(function(e){return top(e)}))}
+  function anc(vh){return Math.min(200,Math.max(128,vh*.17))}
+  function stopFor(s,vh){
+    if(html.classList.contains('fs'))return top(s);
+    var xw=s.querySelector('.x-w'),kids=xw?[].filter.call(xw.children,function(c){return !c.classList.contains('x-mt')&&c.offsetHeight>0}):[];
+    if(!kids.length)return top(s);
+    var t=Math.min.apply(null,kids.map(function(c){return top(c)+(c.classList.contains('x-opt')?(parseFloat(getComputedStyle(c).getPropertyValue('--oy'))||0)*c.offsetHeight:0)})),b=Math.max.apply(null,kids.map(function(c){return top(c)+c.offsetHeight}));
+    return t-Math.max(72,Math.min(anc(vh),vh-56-(b-t)));
+  }
   function nearest(){var y=w.scrollY,b=-1,bd=8;plan.forEach(function(p,i){var dd=Math.abs(p.y-y);if(dd<bd){bd=dd;b=i}});return b}
   function layout(){
     var keep=nearest(),keepS=keep>=0?plan[keep]:null;
@@ -398,6 +406,7 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
       if(!s.offsetHeight)return;
       var x=unitOf(s),h=x.b-x.t;
       if(s.classList.contains('intro')){plan.push({y:0,s:s,k:0});return}
+      if(html.classList.contains('pv')&&s.classList.contains('x')&&s.closest('article.pj')){plan.push({y:Math.max(0,stopFor(s,vh)-bar),s:s,k:0});return}
       if(s.classList.contains('swap')){plan.push({y:x.t-bar,s:s,k:0});plan.push({y:x.t-bar+u,s:s,k:1});return}
       if(s.classList.contains('cover')){
         var img=s.querySelector('.kv img');
@@ -452,7 +461,17 @@ window.T=function(s){var e=window.__EN;return(document.documentElement.lang==='e
   var lt=0;function relayout(){clearTimeout(lt);lt=setTimeout(layout,120)}
   w.__pgLayout=layout;
   w.addEventListener('resize',relayout);
-  d.addEventListener('fullscreenchange',relayout);
+  function curSec(){var a=d.querySelector('article.pj.is-cur');if(!a)return null;var ss=[].slice.call(a.querySelectorAll(':scope>section.pg')),y=w.innerHeight*.5,k=null;ss.forEach(function(sc){if(sc.getBoundingClientRect().top<=y)k=sc});return k||ss[0]}
+  function setFs(){
+    var on=!!d.fullscreenElement;if(html.classList.contains('fs')===on)return;
+    var cs=html.classList.contains('pv')?curSec():null;
+    html.classList.toggle('fs',on);
+    if(!cs){relayout();return}
+    function go(){layout();for(var z=0;z<plan.length;z++)if(plan[z].s===cs){w.scrollTo(0,plan[z].y);break}}
+    go();setTimeout(go,180);setTimeout(go,500);
+  }
+  d.addEventListener('fullscreenchange',setFs);
+  w.__fsTest=function(on){html.classList.toggle('fs',!on);var f=d.fullscreenElement;Object.defineProperty(d,'fullscreenElement',{configurable:true,get:function(){return on?html:null}});setFs();delete d.fullscreenElement};
   w.addEventListener('load',layout);
   if(d.fonts&&d.fonts.ready)d.fonts.ready.then(relayout);
   [].forEach.call(d.querySelectorAll('img'),function(im){if(!im.complete)im.addEventListener('load',relayout)});
@@ -1062,11 +1081,35 @@ v.addEventListener('seeking',function(){if(end&&(v.currentTime<+([].filter.call(
   function upd(){var y=w.innerHeight*.5,k=-1;cards.forEach(function(c,i){var r=c.getBoundingClientRect();if(r.top<=y&&r.bottom>y)k=i});ix.forEach(function(a,i){a.classList.toggle('on',i===k)})}
   w.addEventListener('scroll',upd,{passive:true});upd();
 })(document,window);
-/* hero name: lines fly in from every side and draw the letters */
+/* hero name: centreline strokes trim on and become the letters (mask reveal of the real glyphs) */
 (function(d,w){
   var h=d.querySelector('.hr-name .hn');if(!h)return;
-  function play(){h.classList.remove('go');void h.offsetWidth;h.classList.add('go')}
-  w.__hnPlay=play;
-  (d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve()).then(function(){setTimeout(play,200)});
-  h.parentNode.addEventListener('mouseenter',function(){if(h.classList.contains('busy'))return;h.classList.add('busy');play();setTimeout(function(){h.classList.remove('busy')},2600)});
+  var svg=h.querySelector('.hn-svg');if(!svg)return;
+  var rm=w.matchMedia&&w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items=[],glyphs=[];
+  [].forEach.call(svg.querySelectorAll('g'),function(g,i){
+    var gl=g.querySelector('.hn-g');glyphs.push(gl);
+    var vs=g.querySelectorAll('.hn-v');
+    [].forEach.call(g.querySelectorAll('.hn-m'),function(m,j){
+      var a=m.getAttribute('data-t').split(',').map(Number),v=null;
+      [].forEach.call(vs,function(x){if(+x.getAttribute('data-i')===j)v=x});
+      items.push({m:m,v:v,t0:a[0],t1:a[1],ent:a[2],lag:a[3],L:a[4]});
+    });
+  });
+  function bz(x1,y1,x2,y2){return function(x){if(x<=0)return 0;if(x>=1)return 1;var t=x;for(var k=0;k<8;k++){var cx=3*x1*t*(1-t)*(1-t)+3*x2*t*t*(1-t)+t*t*t-x,dx=3*x1*(1-t)*(1-t)+6*(x2-x1)*t*(1-t)+3*(1-x2)*t*t;if(Math.abs(cx)<1e-5||!dx)break;t-=cx/dx;t=Math.max(0,Math.min(1,t))}return 3*y1*t*(1-t)*(1-t)+3*y2*t*t*(1-t)+t*t*t}}
+  var eN=bz(.3,.06,.3,1),eE=bz(.12,.12,.32,1),END=4.05,raf=0,t0=0;
+  function win(el,a,b,L){el.style.strokeDasharray='0 '+a.toFixed(1)+' '+Math.max(0,b-a).toFixed(1)+' '+(L*3).toFixed(0)}
+  function frame(t){
+    items.forEach(function(it){var e=it.ent?eE:eN,D=it.t1-it.t0;
+      var hd=e((t-it.t0)/D)*it.L;win(it.m,0,hd,it.L);
+      if(it.v){var tl=e((t-it.t0-it.lag)/D)*it.L;win(it.v,tl,hd,it.L)}});
+  }
+  function arm(){glyphs.forEach(function(g,i){g.setAttribute('mask','url(#hnm'+i+')')});h.classList.add('anim');frame(0)}
+  function done(){cancelAnimationFrame(raf);raf=0;glyphs.forEach(function(g){g.removeAttribute('mask')});h.classList.remove('anim')}
+  function tick(){var t=(performance.now()-t0)/1000;if(t>=END){done();return}frame(t);raf=requestAnimationFrame(tick)}
+  function play(){if(rm)return;cancelAnimationFrame(raf);arm();t0=performance.now();raf=requestAnimationFrame(tick)}
+  w.__hnPlay=play;w.__hnAt=function(t){cancelAnimationFrame(raf);raf=0;if(t>=END)done();else{arm();frame(t)}};
+  if(!rm)arm();
+  (d.fonts&&d.fonts.ready?d.fonts.ready:Promise.resolve()).then(function(){setTimeout(play,120)});
+  h.parentNode.addEventListener('mouseenter',function(){if(raf)return;play()});
 })(document,window);
