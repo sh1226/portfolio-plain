@@ -32,7 +32,7 @@ window.__EN={
 "왼쪽의 진행 레일과 오른쪽의 실시간 계기판이 더해지는 구성": "Adds a progress rail on the left and a live meter on the right",
 "커피 한 잔, AI 질문 한 줄 뒤에 숨은 것들": "What hides behind a cup of coffee and a line of AI",
 "Case 01 Coffee · Case 02 AI / Data": "Case 01 Coffee · Case 02 AI / Data",
-"Receipt · Interactive Web (Mobile · Desktop)": "Receipt · Interactive Web (Mobile · Desktop)",
+"Receipt · Interactive Web": "Receipt · Interactive Web",
 "매일 손에 드는 커피 한 잔과 매일 보내는 AI 질문 한 줄,": "A cup of coffee we hold daily and an AI question we send daily,",
 "두 사례로 그 뒤에 숨은 자원·노동·환경의 연결을 펼쳐 보였습니다.": "two cases that unfold the resources, labor and environment connected behind them.",
 "보이지 않던 구조를 포스터 장면과 화면으로 발견": "Discover the unseen structure in poster scenes and screens",
