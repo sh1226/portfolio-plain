@@ -1404,3 +1404,12 @@ html.plain .hr-info{row-gap:var(--ig,14px)!important;line-height:1.2!important;a
 html.plain .hr-info dt,html.plain .hr-info dd{line-height:inherit!important}
 }
 @media (min-width:821px){html.plain .hr-info{row-gap:calc(var(--hf) * 2.54 - 33px)!important}html.plain .hr-r{transform:translateY(-6px)}}
+/* RIRA logos share the columns of Color and Type below */
+@media (min-width:821px){
+html.plain.pv .x-ds .logo2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:48px;align-items:center}
+html.plain.pv .x-ds .logo2>.la{grid-row:1;grid-column:1;align-items:center}
+html.plain.pv .x-ds .logo2>.la.var{grid-column:2;display:grid;grid-template-columns:759fr 609fr;gap:24px;align-items:stretch}
+html.plain.pv .x-ds .logo2>.la.var .va{width:100%;align-self:center}
+html.plain.pv .x-ds .logo2>.la.var .vb{justify-content:center;padding:12%}
+html.plain.pv .x-ds-b{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+}
